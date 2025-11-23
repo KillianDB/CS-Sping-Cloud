@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # Banco de Dados PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres-spring-cloud
+    environment:
+      POSTGRES_DB: springcloud
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - spring-cloud-network
+
+  # Zipkin para Distributed Tracing
+  zipkin:
+    image: openzipkin/zipkin
+    container_name: zipkin
+    ports:
+      - "9411:9411"
+    networks:
+      - spring-cloud-network
+
+volumes:
+  postgres_data:
+
+networks:
+  spring-cloud-network:
+    driver: bridge

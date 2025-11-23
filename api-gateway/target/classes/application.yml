@@ -1,0 +1,32 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: servico-usuarios
+          uri: lb://servico-usuarios
+          predicates:
+            - Path=/api/usuarios/**, /api/professores/**, /api/alunos/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        
+        - id: servico-notas
+          uri: lb://servico-notas
+          predicates:
+            - Path=/api/notas/**, /api/avaliacoes/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
